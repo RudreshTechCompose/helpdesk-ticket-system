@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TCK-1042 · Helpdesk</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+  </style>
+</head>
+<body class="h-full bg-slate-50 text-slate-900">
+
+  <header class="sticky top-0 z-10 border-b border-slate-200 bg-white">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <a href="tickets.html" class="flex items-center gap-2.5">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-sm font-bold text-white">H</span>
+        <span class="text-sm font-semibold tracking-tight">Helpdesk</span>
+      </a>
+      <div class="flex items-center gap-3">
+        <div class="hidden text-right sm:block">
+          <p class="text-sm font-medium leading-tight">Priya Sharma</p>
+          <p class="text-xs leading-tight text-slate-500">ADMIN</p>
+        </div>
+        <span class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-200 text-xs font-semibold text-slate-700">PS</span>
+        <button type="button" class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+
+    <nav class="mb-6 flex items-center gap-1.5 text-sm text-slate-500" aria-label="Breadcrumb">
+      <a href="tickets.html" class="hover:text-slate-700">Tickets</a>
+      <span aria-hidden="true">/</span>
+      <span class="font-medium text-slate-700">TCK-1042</span>
+    </nav>
+
+    <!-- Heading -->
+    <div class="flex flex-wrap items-start justify-between gap-4">
+      <div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center rounded-full bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-600/20">OPEN</span>
+          <span class="inline-flex items-center rounded-full bg-red-50 px-2 py-0.5 text-xs font-medium text-red-700 ring-1 ring-inset ring-red-600/20">URGENT</span>
+          <span class="text-xs text-slate-500">#TCK-1042</span>
+        </div>
+        <h1 class="mt-2 text-2xl font-semibold tracking-tight">Login page returns 500 after password reset</h1>
+        <p class="mt-1 text-sm text-slate-500">Opened by Rahul Mehta on 12 Aug 2026 · updated 2 hours ago</p>
+      </div>
+
+      <!-- Delete: ADMIN only — hide for other roles (and enforce on the backend) -->
+      <button type="button"
+        class="inline-flex items-center gap-2 rounded-lg border border-red-300 bg-white px-3 py-2 text-sm font-medium text-red-700 transition hover:bg-red-50">
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
+        </svg>
+        Delete
+      </button>
+    </div>
+
+    <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
+
+      <!-- Left: content + edit form -->
+      <div class="space-y-6 lg:col-span-2">
+
+        <section class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h2 class="text-sm font-semibold text-slate-900">Description</h2>
+          <p class="mt-3 whitespace-pre-line text-sm leading-relaxed text-slate-700">Users who complete the "forgot password" flow are redirected to /login and immediately get a 500.
+
+Steps to reproduce:
+1. Request a reset link
+2. Set a new password
+3. Land on /login and submit the new credentials
+
+Expected: successful login. Actual: 500 with "session token missing" in the API logs. Affects roughly 4% of sign-ins since Monday's deploy.</p>
+        </section>
+
+        <!-- Update form — fields shown depend on the caller's role -->
+        <section class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h2 class="text-sm font-semibold text-slate-900">Update ticket</h2>
+          <p class="mt-1 text-sm text-slate-500">Changes are saved immediately and validated on the server.</p>
+
+          <form class="mt-5 space-y-5" novalidate>
+
+            <div>
+              <label for="title" class="mb-1.5 block text-sm font-medium text-slate-700">Title</label>
+              <input id="title" type="text" value="Login page returns 500 after password reset"
+                class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20" />
+            </div>
+
+            <div>
+              <label for="description" class="mb-1.5 block text-sm font-medium text-slate-700">Description</label>
+              <textarea id="description" rows="5"
+                class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20">Users who complete the "forgot password" flow are redirected to /login and immediately get a 500.</textarea>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div>
+                <label for="status" class="mb-1.5 block text-sm font-medium text-slate-700">Status</label>
+                <select id="status" class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-700 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+                  <option selected>OPEN</option>
+                  <option>IN_PROGRESS</option>
+                  <option>RESOLVED</option>
+                  <option>CLOSED</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="priority" class="mb-1.5 block text-sm font-medium text-slate-700">Priority</label>
+                <select id="priority" class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-700 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+                  <option>LOW</option>
+                  <option>MEDIUM</option>
+                  <option>HIGH</option>
+                  <option selected>URGENT</option>
+                </select>
+              </div>
+
+              <!-- Assign: ADMIN and AGENT only -->
+              <div>
+                <label for="assignee" class="mb-1.5 block text-sm font-medium text-slate-700">Assigned to</label>
+                <select id="assignee" class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-700 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+                  <option value="">Unassigned</option>
+                  <option selected>Priya Sharma</option>
+                  <option>Rahul Mehta</option>
+                  <option>Anita Desai</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-3 border-t border-slate-100 pt-5">
+              <a href="tickets.html" class="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50">Cancel</a>
+              <button type="submit" class="rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-60">
+                Save changes
+              </button>
+            </div>
+
+          </form>
+        </section>
+
+        <!-- Read-only notice for users without update rights -->
+        <div class="hidden items-start gap-2.5 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2.5">
+          <svg class="mt-0.5 h-4 w-4 shrink-0 text-amber-600" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+          </svg>
+          <p class="text-sm text-amber-800">You have read-only access to this ticket.</p>
+        </div>
+
+      </div>
+
+      <!-- Right: metadata -->
+      <aside class="lg:col-span-1">
+        <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h2 class="text-sm font-semibold text-slate-900">Details</h2>
+          <dl class="mt-4 space-y-4 text-sm">
+
+            <div>
+              <dt class="text-xs font-medium uppercase tracking-wide text-slate-500">Status</dt>
+              <dd class="mt-1"><span class="inline-flex items-center rounded-full bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-600/20">OPEN</span></dd>
+            </div>
+
+            <div>
+              <dt class="text-xs font-medium uppercase tracking-wide text-slate-500">Priority</dt>
+              <dd class="mt-1"><span class="inline-flex items-center rounded-full bg-red-50 px-2 py-0.5 text-xs font-medium text-red-700 ring-1 ring-inset ring-red-600/20">URGENT</span></dd>
+            </div>
+
+            <div>
+              <dt class="text-xs font-medium uppercase tracking-wide text-slate-500">Created by</dt>
+              <dd class="mt-1.5 flex items-center gap-2">
+                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-slate-200 text-[10px] font-semibold text-slate-700">RM</span>
+                <span class="text-slate-700">Rahul Mehta</span>
+              </dd>
+            </div>
+
+            <div>
+              <dt class="text-xs font-medium uppercase tracking-wide text-slate-500">Assigned to</dt>
+              <dd class="mt-1.5 flex items-center gap-2">
+                <span class="flex h-6 w-6 items-center justify-center rounded-full bg-slate-200 text-[10px] font-semibold text-slate-700">PS</span>
+                <span class="text-slate-700">Priya Sharma</span>
+              </dd>
+            </div>
+
+            <div>
+              <dt class="text-xs font-medium uppercase tracking-wide text-slate-500">Created at</dt>
+              <dd class="mt-1 text-slate-700">12 Aug 2026, 09:41</dd>
+            </div>
+
+            <div>
+              <dt class="text-xs font-medium uppercase tracking-wide text-slate-500">Updated at</dt>
+              <dd class="mt-1 text-slate-700">31 Aug 2026, 14:02</dd>
+            </div>
+
+          </dl>
+        </div>
+      </aside>
+
+    </div>
+
+  </main>
+
+</body>
+</html>

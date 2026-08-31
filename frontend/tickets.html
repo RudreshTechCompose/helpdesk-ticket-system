@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tickets · Helpdesk</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+  </style>
+</head>
+<body class="h-full bg-slate-50 text-slate-900">
+
+  <!-- Top bar -->
+  <header class="sticky top-0 z-10 border-b border-slate-200 bg-white">
+    <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <a href="tickets.html" class="flex items-center gap-2.5">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-sm font-bold text-white">H</span>
+        <span class="text-sm font-semibold tracking-tight">Helpdesk</span>
+      </a>
+
+      <div class="flex items-center gap-3">
+        <div class="hidden text-right sm:block">
+          <p class="text-sm font-medium leading-tight">Priya Sharma</p>
+          <p class="text-xs leading-tight text-slate-500">ADMIN</p>
+        </div>
+        <span class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-200 text-xs font-semibold text-slate-700">PS</span>
+        <button type="button" class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50">
+          Log out
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+
+    <!-- Page heading -->
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-semibold tracking-tight">Tickets</h1>
+        <p class="mt-1 text-sm text-slate-500">42 tickets · showing 1–10</p>
+      </div>
+      <a href="ticket-new.html"
+        class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500">
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+        </svg>
+        New ticket
+      </a>
+    </div>
+
+    <!-- Filters -->
+    <form class="mt-6 grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div class="lg:col-span-2">
+        <label for="search" class="sr-only">Search by title</label>
+        <div class="relative">
+          <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+          </svg>
+          <input id="search" type="search" placeholder="Search by title…"
+            class="block w-full rounded-lg border border-slate-300 py-2 pl-9 pr-3 text-sm placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20" />
+        </div>
+      </div>
+
+      <div>
+        <label for="status" class="sr-only">Status</label>
+        <select id="status" class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-700 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+          <option value="">All statuses</option>
+          <option>OPEN</option>
+          <option>IN_PROGRESS</option>
+          <option>RESOLVED</option>
+          <option>CLOSED</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="priority" class="sr-only">Priority</label>
+        <select id="priority" class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-700 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+          <option value="">All priorities</option>
+          <option>LOW</option>
+          <option>MEDIUM</option>
+          <option>HIGH</option>
+          <option>URGENT</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="assignee" class="sr-only">Assigned to</label>
+        <select id="assignee" class="block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-700 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20">
+          <option value="">Anyone</option>
+          <option>Unassigned</option>
+          <option>Priya Sharma</option>
+          <option>Rahul Mehta</option>
+          <option>Anita Desai</option>
+        </select>
+      </div>
+    </form>
+
+    <!-- Table -->
+    <div class="mt-4 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-slate-200 text-sm">
+          <thead class="bg-slate-50">
+            <!--
+              Sortable columns. Clicking a header cycles asc → desc and refetches from the API
+              (?sortBy=<field>&sortOrder=asc|desc) — sorting is server-side so it applies across
+              every page, not just the rows currently loaded. The active column shows a solid
+              indigo arrow; the rest show the faint neutral up/down glyph.
+            -->
+            <tr class="text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <th scope="col" class="px-4 py-3" aria-sort="none">
+                <button type="button" data-sort-by="title" class="group inline-flex items-center gap-1.5 rounded transition hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40">
+                  Title
+                  <svg class="h-3.5 w-3.5 text-slate-300 transition group-hover:text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 15 12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9" />
+                </svg>
+                </button>
+              </th>
+              <th scope="col" class="px-4 py-3" aria-sort="none">
+                <button type="button" data-sort-by="status" class="group inline-flex items-center gap-1.5 rounded transition hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40">
+                  Status
+                  <svg class="h-3.5 w-3.5 text-slate-300 transition group-hover:text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 15 12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9" />
+                </svg>
+                </button>
+              </th>
+              <th scope="col" class="px-4 py-3" aria-sort="none">
+                <button type="button" data-sort-by="priority" class="group inline-flex items-center gap-1.5 rounded transition hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40">
+                  Priority
+                  <svg class="h-3.5 w-3.5 text-slate-300 transition group-hover:text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 15 12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9" />
+                </svg>
+                </button>
+              </th>
+              <th scope="col" class="px-4 py-3" aria-sort="none">
+                <button type="button" data-sort-by="assignedTo" class="group inline-flex items-center gap-1.5 rounded transition hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40">
+                  Assigned to
+                  <svg class="h-3.5 w-3.5 text-slate-300 transition group-hover:text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 15 12 18.75 15.75 15m-7.5-6L12 5.25 15.75 9" />
+                </svg>
+                </button>
+              </th>
+              <th scope="col" class="px-4 py-3" aria-sort="descending">
+                <button type="button" data-sort-by="createdAt" class="group inline-flex items-center gap-1.5 rounded transition hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 text-slate-900">
+                  Created
+                  <svg class="h-3.5 w-3.5 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m0 0 6-6m-6 6-6-6" />
+                </svg>
+                </button>
+              </th>
+              <th scope="col" class="px-4 py-3"><span class="sr-only">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+
+            <tr class="transition hover:bg-slate-50">
+              <td class="px-4 py-3.5">
+                <a href="ticket-detail.html" class="font-medium text-slate-900 hover:text-indigo-600">Login page returns 500 after password reset</a>
+                <p class="mt-0.5 text-xs text-slate-500">#TCK-1042 · by Rahul Mehta</p>
+              </td>
+              <td class="px-4 py-3.5">
+                <span class="inline-flex items-center rounded-full bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-600/20">OPEN</span>
+              </td>
+              <td class="px-4 py-3.5">
+                <span class="inline-flex items-center rounded-full bg-red-50 px-2 py-0.5 text-xs font-medium text-red-700 ring-1 ring-inset ring-red-600/20">URGENT</span>
+              </td>
+              <td class="px-4 py-3.5">
+                <div class="flex items-center gap-2">
+                  <span class="flex h-6 w-6 items-center justify-center rounded-full bg-slate-200 text-[10px] font-semibold text-slate-700">PS</span>
+                  <span class="text-slate-700">Priya Sharma</span>
+                </div>
+              </td>
+              <td class="px-4 py-3.5 text-slate-500">12 Aug 2026</td>
+              <td class="px-4 py-3.5 text-right">
+                <a href="ticket-detail.html" class="text-sm font-medium text-indigo-600 hover:text-indigo-500">View</a>
+              </td>
+            </tr>
+
+            <tr class="transition hover:bg-slate-50">
+              <td class="px-4 py-3.5">
+                <a href="ticket-detail.html" class="font-medium text-slate-900 hover:text-indigo-600">Export to CSV truncates long descriptions</a>
+                <p class="mt-0.5 text-xs text-slate-500">#TCK-1041 · by Anita Desai</p>
+              </td>
+              <td class="px-4 py-3.5">
+                <span class="inline-flex items-center rounded-full bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-800 ring-1 ring-inset ring-amber-600/20">IN_PROGRESS</span>
+              </td>
+              <td class="px-4 py-3.5">
+                <span class="inline-flex items-center rounded-full bg-orange-50 px-2 py-0.5 text-xs font-medium text-orange-700 ring-1 ring-inset ring-orange-600/20">HIGH</span>
+              </td>
+              <td class="px-4 py-3.5">
+                <div class="flex items-center gap-2">
+                  <span class="flex h-6 w-6 items-center justify-center rounded-full bg-slate-200 text-[10px] font-semibold text-slate-700">RM</span>
+                  <span class="text-slate-700">Rahul Mehta</span>
+                </div>
+              </td>
+              <td class="px-4 py-3.5 text-slate-500">11 Aug 2026</td>
+              <td class="px-4 py-3.5 text-right">
+                <a href="ticket-detail.html" class="text-sm font-medium text-indigo-600 hover:text-indigo-500">View</a>
+              </td>
+            </tr>
+
+            <tr class="transition hover:bg-slate-50">
+              <td class="px-4 py-3.5">
+                <a href="ticket-detail.html" class="font-medium text-slate-900 hover:text-indigo-600">Add dark mode to the agent console</a>
+                <p class="mt-0.5 text-xs text-slate-500">#TCK-1038 · by Priya Sharma</p>
+              </td>
+              <td class="px-4 py-3.5">
+                <span class="inline-flex items-center rounded-full bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-600/20">OPEN</span>
+              </td>
+              <td class="px-4 py-3.5">
+                <span class="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600 ring-1 ring-inset ring-slate-500/20">LOW</span>
+              </td>
+              <td class="px-4 py-3.5">
+                <span class="text-slate-400">Unassigned</span>
+              </td>
+              <td class="px-4 py-3.5 text-slate-500">09 Aug 2026</td>
+              <td class="px-4 py-3.5 text-right">
+                <a href="ticket-detail.html" class="text-sm font-medium text-indigo-600 hover:text-indigo-500">View</a>
+              </td>
+            </tr>
+
+            <tr class="transition hover:bg-slate-50">
+              <td class="px-4 py-3.5">
+                <a href="ticket-detail.html" class="font-medium text-slate-900 hover:text-indigo-600">Email notifications delayed by ~20 minutes</a>
+                <p class="mt-0.5 text-xs text-slate-500">#TCK-1035 · by Rahul Mehta</p>
+              </td>
+              <td class="px-4 py-3.5">
+                <span class="inline-flex items-center rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-600/20">RESOLVED</span>
+              </td>
+              <td class="px-4 py-3.5">
+                <span class="inline-flex items-center rounded-full bg-sky-50 px-2 py-0.5 text-xs font-medium text-sky-700 ring-1 ring-inset ring-sky-600/20">MEDIUM</span>
+              </td>
+              <td class="px-4 py-3.5">
+                <div class="flex items-center gap-2">
+                  <span class="flex h-6 w-6 items-center justify-center rounded-full bg-slate-200 text-[10px] font-semibold text-slate-700">AD</span>
+                  <span class="text-slate-700">Anita Desai</span>
+                </div>
+              </td>
+              <td class="px-4 py-3.5 text-slate-500">04 Aug 2026</td>
+              <td class="px-4 py-3.5 text-right">
+                <a href="ticket-detail.html" class="text-sm font-medium text-indigo-600 hover:text-indigo-500">View</a>
+              </td>
+            </tr>
+
+            <tr class="transition hover:bg-slate-50">
+              <td class="px-4 py-3.5">
+                <a href="ticket-detail.html" class="font-medium text-slate-900 hover:text-indigo-600">Duplicate tickets created on double submit</a>
+                <p class="mt-0.5 text-xs text-slate-500">#TCK-1029 · by Anita Desai</p>
+              </td>
+              <td class="px-4 py-3.5">
+                <span class="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600 ring-1 ring-inset ring-slate-500/20">CLOSED</span>
+              </td>
+              <td class="px-4 py-3.5">
+                <span class="inline-flex items-center rounded-full bg-orange-50 px-2 py-0.5 text-xs font-medium text-orange-700 ring-1 ring-inset ring-orange-600/20">HIGH</span>
+              </td>
+              <td class="px-4 py-3.5">
+                <div class="flex items-center gap-2">
+                  <span class="flex h-6 w-6 items-center justify-center rounded-full bg-slate-200 text-[10px] font-semibold text-slate-700">PS</span>
+                  <span class="text-slate-700">Priya Sharma</span>
+                </div>
+              </td>
+              <td class="px-4 py-3.5 text-slate-500">28 Jul 2026</td>
+              <td class="px-4 py-3.5 text-right">
+                <a href="ticket-detail.html" class="text-sm font-medium text-indigo-600 hover:text-indigo-500">View</a>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Empty state (render when items.length === 0) -->
+      <div class="hidden flex-col items-center justify-center px-4 py-16 text-center">
+        <svg class="h-10 w-10 text-slate-300" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25Z" />
+        </svg>
+        <p class="mt-3 text-sm font-medium text-slate-900">No tickets match these filters</p>
+        <p class="mt-1 text-sm text-slate-500">Try clearing the search or filters.</p>
+      </div>
+
+      <!-- Pagination -->
+      <nav class="flex items-center justify-between border-t border-slate-200 px-4 py-3" aria-label="Pagination">
+        <p class="text-sm text-slate-600">
+          Showing <span class="font-medium">1</span>–<span class="font-medium">10</span> of <span class="font-medium">42</span>
+        </p>
+
+        <div class="flex items-center gap-1">
+          <button type="button" disabled
+            class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40">
+            Previous
+          </button>
+          <button type="button" aria-current="page" class="rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-medium text-white">1</button>
+          <button type="button" class="rounded-lg px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100">2</button>
+          <button type="button" class="rounded-lg px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100">3</button>
+          <button type="button" class="rounded-lg px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100">4</button>
+          <button type="button" class="rounded-lg px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100">5</button>
+          <button type="button"
+            class="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50">
+            Next
+          </button>
+        </div>
+      </nav>
+    </div>
+
+  </main>
+
+</body>
+</html>

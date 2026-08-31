@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UI mockups · Helpdesk</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; }
+  </style>
+</head>
+<body class="h-full bg-slate-50 text-slate-900">
+
+  <main class="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+
+    <div class="flex items-center gap-3">
+      <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 text-sm font-bold text-white">H</span>
+      <h1 class="text-2xl font-semibold tracking-tight">Helpdesk UI mockups</h1>
+    </div>
+
+    <p class="mt-4 text-sm leading-relaxed text-slate-600">
+      Static HTML + Tailwind markup for the four required screens. These are provided so you don't
+      spend the assignment's two hours on styling — port the markup into React + TypeScript components
+      and wire it to your API. Feel free to change anything; the UI is not what's being graded.
+    </p>
+
+    <ul class="mt-8 space-y-3">
+      <li>
+        <a href="login.html" class="flex items-start justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-indigo-300 hover:shadow">
+          <span>
+            <span class="block text-sm font-semibold text-slate-900">Login</span>
+            <span class="mt-0.5 block text-sm text-slate-500">Email + password, inline validation, auth error banner, seed-account hints.</span>
+          </span>
+          <span class="mt-0.5 shrink-0 text-sm font-medium text-indigo-600">Open →</span>
+        </a>
+      </li>
+      <li>
+        <a href="tickets.html" class="flex items-start justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-indigo-300 hover:shadow">
+          <span>
+            <span class="block text-sm font-semibold text-slate-900">Ticket list</span>
+            <span class="mt-0.5 block text-sm text-slate-500">Table with title, status, priority, assignee, created date + sortable column headers, search, filters, pagination and an empty state.</span>
+          </span>
+          <span class="mt-0.5 shrink-0 text-sm font-medium text-indigo-600">Open →</span>
+        </a>
+      </li>
+      <li>
+        <a href="ticket-new.html" class="flex items-start justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-indigo-300 hover:shadow">
+          <span>
+            <span class="block text-sm font-semibold text-slate-900">Create ticket</span>
+            <span class="mt-0.5 block text-sm text-slate-500">Title, description and priority with field-level error styling.</span>
+          </span>
+          <span class="mt-0.5 shrink-0 text-sm font-medium text-indigo-600">Open →</span>
+        </a>
+      </li>
+      <li>
+        <a href="ticket-detail.html" class="flex items-start justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-indigo-300 hover:shadow">
+          <span>
+            <span class="block text-sm font-semibold text-slate-900">Ticket details / update</span>
+            <span class="mt-0.5 block text-sm text-slate-500">Read view, update form (status, priority, assignee), metadata sidebar, delete and read-only states.</span>
+          </span>
+          <span class="mt-0.5 shrink-0 text-sm font-medium text-indigo-600">Open →</span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="mt-8 rounded-xl border border-slate-200 bg-white p-5">
+      <h2 class="text-sm font-semibold text-slate-900">Notes</h2>
+      <ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm text-slate-600">
+        <li>Tailwind is loaded from the play CDN. In your React app, install Tailwind properly (or drop it — styling isn't graded).</li>
+        <li>All data is hard-coded placeholder content. Nothing here calls an API.</li>
+        <li>Elements marked <code class="rounded bg-slate-100 px-1 py-0.5 text-xs">hidden</code> in the markup are alternate states (empty list, read-only notice) — toggle them from React state.</li>
+        <li>Role-gated controls are commented in the markup. Hiding them in the UI is not enough — enforce authorization in the API.</li>
+      </ul>
+    </div>
+
+  </main>
+
+</body>
+</html>
